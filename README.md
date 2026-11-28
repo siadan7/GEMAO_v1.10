@@ -8,7 +8,7 @@ Su principal ventaja es la sencillez: **un archivo HTML para la aplicación, un 
 
 > Este README describe la versión **`index-documentos-varios.html`**, que incorpora repuestos compatibles con varias máquinas, filtros de partes por año, filtros visualmente alineados, miniaturas de texto y documentos sin vinculación a fichas.
 
-[**Abrir el archivo de la aplicación**](index-documentos-varios.html)
+[**Abrir el archivo de la aplicación**](index.html)
 
 ---
 
