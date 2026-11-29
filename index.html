@@ -1708,6 +1708,29 @@ html:not([data-theme="dark"]) .textarea::placeholder{color:var(--muted-2)}
 @media(min-width:1500px){.view .ct-filters.ga-date-filters{grid-template-columns:repeat(6,minmax(0,1fr))}.view .pm-filters.ga-date-filters{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:700px){.view .machines-toolbar.ga-filter-panel{padding:14px;gap:14px}.view .ga-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.view .ga-date-filters{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px}}
 @media(max-width:420px){.view .ga-filter-grid,.view .ga-date-filters{grid-template-columns:minmax(0,1fr)}.view .ga-date-filters>div{grid-column:1/-1}.view .ga-calendar-filter>div{width:100%;flex-basis:100%}.view .ga-calendar-filter .select{width:100%}}
+
+#docForm .field[hidden]{display:none!important}
+#view-documents .ga-filter-field select:disabled{opacity:.55;cursor:not-allowed}
+@media(min-width:701px) and (max-width:1100px){#view-documents .ga-filter-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Selector de vínculos de documentos: combina varias fichas sin duplicar archivos. */
+#docForm,#docEditForm{max-height:calc(100dvh - 52px);overflow:hidden}
+#docForm>.modal-head,#docEditForm>.modal-head,#docForm>.modal-foot,#docEditForm>.modal-foot{flex-shrink:0}
+#docForm>.modal-body,#docEditForm>.modal-body{min-height:0;overflow-y:auto}
+@media(max-width:700px){#docForm,#docEditForm{max-height:100dvh}}
+.doc-links-picker{width:100%;min-width:0;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card-2)}
+.doc-links-picker>.hint{display:block;margin:7px 0 10px;line-height:1.6}
+.doc-links-groups{display:grid;grid-template-columns:1fr;gap:10px}
+.doc-links-group{min-width:0;margin:0;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+.doc-links-group legend{padding:0 5px;font-size:11px;font-weight:700;color:var(--ink)}
+.doc-links-list{max-height:160px;overflow:auto}
+.doc-links-picker .doc-link-row{display:flex;align-items:flex-start;gap:9px;padding:7px;margin:0;cursor:pointer;font-size:11px;font-weight:400;text-transform:none;letter-spacing:0;line-height:1.6;color:var(--ink)}
+.doc-link-row>input{width:17px;height:17px;flex-shrink:0;margin-top:2px;accent-color:var(--green)}
+.doc-link-row>span{overflow-wrap:anywhere;min-width:0}
+.doc-links-picker [hidden]{display:none!important}
+.doc-links-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.doc-links-picker .input{width:100%;min-width:0}
+@media(max-width:600px){.doc-links-picker{padding:9px}.doc-links-list{max-height:140px}.doc-links-foot .btn{white-space:normal}}
 </style>
 </head>
 <body>
@@ -2123,7 +2146,7 @@ html:not([data-theme="dark"]) .textarea::placeholder{color:var(--muted-2)}
           <div>
             <div class="eyebrow">Operación <span style="opacity:.4">/</span> Documentación</div>
             <h1 class="page-title">Documentación<span class="accent">.</span></h1>
-            <p class="page-sub">Manuales, planos, certificados y fotos organizados por máquina, proveedor o recambio. Arrástralos, previsualízalos en el navegador y descárgalos para abrirlos con la aplicación de tu PC.</p>
+            <p class="page-sub">Manuales, planos, certificados y fotos por máquina, proveedor, recambio o en Documentos varios. Arrástralos, previsualízalos en el navegador y descárgalos para abrirlos con la aplicación de tu PC.</p>
           </div>
           <div class="head-actions">
             <button class="btn btn-ghost" id="connectFolderBtn" type="button" title="Conectar una carpeta real del PC"><svg class="ic"><use href="#i-folder"></use></svg><span id="connectFolderLabel">Conectar carpeta</span></button>
@@ -2137,11 +2160,11 @@ html:not([data-theme="dark"]) .textarea::placeholder{color:var(--muted-2)}
             <span class="doc-drop-icon"><svg class="ic"><use href="#i-upload"></use></svg></span>
             <div>
               <strong>Arrastra aquí imágenes, PDF, Word, Excel o cualquier documento</strong>
-              <p>Se guardan por máquina en este navegador; si conectas una carpeta, también en <code>GEMAO_documentos/CODIGO/</code> del PC. <button type="button" class="link-btn" id="docDropBtn">Elegir archivos</button></p>
+              <p>Se guardan en este navegador. Con una carpeta conectada, también en <code>GEMAO_documentos</code> del PC; los documentos varios, en <code>Documentos/</code>. <button type="button" class="link-btn" id="docDropBtn">Elegir archivos</button></p>
             </div>
             <span class="doc-folder-pill" id="docFolderPill"><i class="dot" style="background:#98A29A"></i>Sin carpeta conectada</span>
           </div>
-          <div class="machines-toolbar ga-filter-panel" style="border-top:1px solid var(--line)"><div class="ga-filter-search"><label for="docSearch">Buscar documentos</label><div class="search-box"><svg class="ic"><use href="#i-search"></use></svg><input aria-label="Buscar documentación" autocomplete="off" id="docSearch" placeholder="3 caracteres: documento, máquina, proveedor o nota…" type="search"/></div></div><div class="ga-filter-group"><span class="ga-filter-label" id="docCategoryFiltersLabel">Categoría del documento</span><div aria-label="Filtrar por categoría" aria-labelledby="docCategoryFiltersLabel" class="filter-row" id="docCategoryFilters" role="group"></div></div><div class="ga-filter-grid" style="--ga-columns:3"><div class="field ga-filter-field"><label for="docMachineFilter">Máquina</label><select aria-label="Filtrar por máquina" class="select-sm" id="docMachineFilter"><option value="Todos">Todas las máquinas</option></select></div><div class="field ga-filter-field"><label for="docSupplierFilter">Proveedor</label><select aria-label="Filtrar por proveedor" class="select-sm" id="docSupplierFilter"><option value="Todos">Todos los proveedores</option></select></div><div class="field ga-filter-field"><label for="docSpareFilter">Recambio</label><select aria-label="Filtrar por recambio" class="select-sm" id="docSpareFilter"><option value="Todos">Todos los recambios</option></select></div></div><div class="ga-filter-actions"><button class="filter-clear" id="docPrintBtn" type="button">Imprimir índice</button></div></div>
+          <div class="machines-toolbar ga-filter-panel" style="border-top:1px solid var(--line)"><div class="ga-filter-search"><label for="docSearch">Buscar documentos</label><div class="search-box"><svg class="ic"><use href="#i-search"></use></svg><input aria-label="Buscar documentación" autocomplete="off" id="docSearch" placeholder="3 caracteres: documento, máquina, proveedor o nota…" type="search"/></div></div><div class="ga-filter-group"><span class="ga-filter-label" id="docCategoryFiltersLabel">Categoría del documento</span><div aria-label="Filtrar por categoría" aria-labelledby="docCategoryFiltersLabel" class="filter-row" id="docCategoryFilters" role="group"></div></div><div class="ga-filter-grid" style="--ga-columns:4"><div class="field ga-filter-field"><label for="docScopeFilter">Grupo de documentos</label><select class="select-sm" id="docScopeFilter" aria-label="Filtrar por grupo de documentos"><option value="all">Todos los documentos</option><option value="general">Documentos varios</option><option value="linked">Vinculados a fichas</option></select></div><div class="field ga-filter-field"><label for="docMachineFilter">Máquina</label><select aria-label="Filtrar por máquina" class="select-sm" id="docMachineFilter"><option value="Todos">Todas las máquinas</option></select></div><div class="field ga-filter-field"><label for="docSupplierFilter">Proveedor</label><select aria-label="Filtrar por proveedor" class="select-sm" id="docSupplierFilter"><option value="Todos">Todos los proveedores</option></select></div><div class="field ga-filter-field"><label for="docSpareFilter">Recambio</label><select aria-label="Filtrar por recambio" class="select-sm" id="docSpareFilter"><option value="Todos">Todos los recambios</option></select></div></div><div class="ga-filter-actions"><button class="filter-clear" id="docPrintBtn" type="button">Imprimir índice</button></div></div>
         </div>
         <div class="doc-grid" id="docGrid"></div>
         <div id="docsEmpty" hidden></div>
@@ -2386,7 +2409,7 @@ html:not([data-theme="dark"]) .textarea::placeholder{color:var(--muted-2)}
                 <li class="schema-row"><span class="schema-name">[REPUESTOS]</span><span class="schema-fields">id | codigo | nombre | proveedorId | stock | minimo | ubicacion | maquinaId | precio | notas | refExterna | maquinaIds</span></li>
                 <li class="schema-row"><span class="schema-name">[MOVIMIENTOS]</span><span class="schema-fields">id | fecha | spareId | tipo | cantidad | stock | parteId | operario | nota</span></li>
                 <li class="schema-row"><span class="schema-name">[OPERARIOS]</span><span class="schema-fields">id | nombre | tipo | empresa | rol | email | telefono | color | notas — incluye operarios externos y la firma de cada parte</span></li>
-                <li class="schema-row"><span class="schema-name">[DOCUMENTOS]</span><span class="schema-fields">id | maquinaId | parteId | nombre | tipo | categoria | tamano | fecha | ruta | notas | proveedorId | repuestoId — índice de archivos; el binario vive en el navegador o en la carpeta conectada</span></li>
+                <li class="schema-row"><span class="schema-name">[DOCUMENTOS]</span><span class="schema-fields">id | maquinaId | parteId | nombre | tipo | categoria | tamano | fecha | ruta | notas | proveedorId | repuestoId | maquinaIds | proveedorIds | repuestoIds — índice de archivos; el binario vive en el navegador o en la carpeta conectada</span></li>
                 <li class="schema-row"><span class="schema-name">[AGUA_*]</span><span class="schema-fields">CONFIG · PUNTOS · EQUIPOS · REGISTROS · INCIDENCIAS · EVENTOS — detalle completo en JSON escapado dentro de cada fila, con criterios históricos. Adjuntos: solo índice.</span></li>
                 <li class="schema-row"><span class="schema-name">CSV</span><span class="schema-fields">Partes e inventario exportables a CSV (Excel) con punto y coma, acentos y proveedor</span></li>
                 <li class="schema-row"><span class="schema-name">[PARTES]</span><span class="schema-fields">id | codigo | fecha | maquinaId | operarioId | tipo | estado | prioridad | horas | coste | moCoste | materialesCoste | horometro | repuestos | checklist | descripcion | materiales | observaciones | firma | firmante | firmadoEn | firmaResp | firmanteResp | firmadoRespEn | actualizado</span></li>
@@ -6689,7 +6712,7 @@ function normalizeDB(raw) {
     activo: x.activo === false ? false : true, notas: String(x.notas || ''), creado: String(x.creado || now())
   }));
   const documents = (Array.isArray(src.documents) ? src.documents : []).map((x, i) => ({
-    id: String(x.id || `doc-${i + 1}`), maquinaId: String(x.maquinaId || ''), proveedorId: String(x.proveedorId || ''), repuestoId: String(x.repuestoId || ''), parteId: String(x.parteId || ''),
+    id: String(x.id || `doc-${i + 1}`), ...docLinkFields(x), parteId: String(x.parteId || ''),
     nombre: String(x.nombre || 'Documento'), tipo: String(x.tipo || ''), tamano: Math.max(0, num(x.tamano)),
     categoria: DOC_CATS.includes(x.categoria) ? x.categoria : 'Otro', notas: String(x.notas || ''),
     fecha: String(x.fecha || now()), ruta: String(x.ruta || '')
@@ -6821,7 +6844,7 @@ function safeName(name, id) {
   const ext = dot > 0 ? name.slice(dot).replace(/[^.\w]/g, '') : '';
   return `${base}_${String(id).slice(-5)}${ext}`;
 }
-async function prepareDocumentFolder(machineId, askPermission = false, supplierId = '', spareId = '') {
+async function prepareDocumentFolder(machineId, askPermission = false, supplierId = '', spareId = '', shared = false) {
   const root = folderHandle || (askPermission ? rememberedFolder : null);
   if (!root) throw new Error('Conecta la carpeta que contiene GEMAO_documentos.');
   // Si se pulsa Guardar con un permiso pendiente, pedirlo en el propio clic.
@@ -6834,6 +6857,10 @@ async function prepareDocumentFolder(machineId, askPermission = false, supplierI
   // Abrir o crear las carpetas en cada guardado, incluso si se borraron entre sesiones.
   const docs = direct ? root : await root.getDirectoryHandle('GEMAO_documentos', { create: true });
   const prefix = direct ? root.name : `${root.name}/${docs.name}`;
+  if (shared) {
+    const directory = await docs.getDirectoryHandle('COMPARTIDOS', { create: true });
+    return { directory, path: `${prefix}/${directory.name}` };
+  }
   if (supplierId || spareId) {
     const owner = spareId ? getSpare(spareId) : getSupplier(supplierId);
     if (!owner) throw new Error('La ficha asociada ya no está disponible.');
@@ -6841,6 +6868,10 @@ async function prepareDocumentFolder(machineId, askPermission = false, supplierI
     const id = String(owner.id).replace(/[^\w-]/g, '_');
     const directory = await group.getDirectoryHandle(id, { create: true });
     return { directory, path: `${prefix}/${group.name}/${directory.name}` };
+  }
+  if (!machineId) {
+    const directory = await docs.getDirectoryHandle('Documentos', { create: true });
+    return { directory, path: `${prefix}/${directory.name}` };
   }
   const code = String(getMachine(machineId)?.codigo || 'sin_maquina').trim().replace(/[^\w-]/g, '_') || 'sin_maquina';
   const directory = await docs.getDirectoryHandle(code, { create: true });
@@ -6856,14 +6887,15 @@ async function writeDocumentCopy(target, doc, file) {
 }
 async function writeToFolder(doc, file) {
   if (!folderHandle) return '';
-  try { return await writeDocumentCopy(await prepareDocumentFolder(doc.maquinaId), doc, file); }
+  try { return await writeDocumentCopy(await prepareDocumentFolder(docLinkIds(doc,'maquinaId')[0] || '', false, docLinkIds(doc,'proveedorId')[0] || '', docLinkIds(doc,'repuestoId')[0] || '', docLinkCount(doc) > 1), doc, file); }
   catch (e) { console.warn('No se pudo guardar la copia en el PC', e); return ''; }
 }
 async function saveDocuments(files, data) {
   if (!files.length) return;
+  data = { ...data, ...docLinkFields(data) };
   let count = 0, copied = 0, skipped = 0, target = null, copyError = '';
   if (files.some(file => file.size <= DOC_MAX)) {
-    try { target = await prepareDocumentFolder(data.maquinaId, true, data.proveedorId, data.repuestoId); }
+    try { target = await prepareDocumentFolder(data.maquinaId, true, data.proveedorId, data.repuestoId, docLinkCount(data) > 1); }
     catch (e) {
       console.warn('No se pudo preparar la carpeta de documentación', e);
       copyError = e.name === 'NotFoundError' ? 'La carpeta conectada ya no existe. En Documentación, conecta la carpeta que contiene GEMAO_documentos.' : e.message;
@@ -6872,7 +6904,7 @@ async function saveDocuments(files, data) {
   for (const file of files) {
     if (file.size > DOC_MAX) { skipped += 1; continue; }
     const id = uid('doc');
-    const doc = { id, maquinaId: data.maquinaId || '', proveedorId: data.proveedorId || '', repuestoId: data.repuestoId || '', parteId: data.parteId || '', nombre: file.name, tipo: file.type || '', tamano: file.size, categoria: data.categoria, notas: data.notas, fecha: now(), ruta: '' };
+    const doc = { id, ...docLinkFields(data), parteId: data.parteId || '', nombre: file.name, tipo: file.type || '', tamano: file.size, categoria: data.categoria, notas: data.notas, fecha: now(), ruta: '' };
     try { await idbSet(id, file); }
     catch (e) { console.warn(e); skipped += 1; continue; }
     if (target) {
@@ -6886,9 +6918,11 @@ async function saveDocuments(files, data) {
   const summary = `${count} en el navegador · ${copied} copiados al PC${skipped ? ` · ${skipped} omitidos por tamaño o error` : ''}.`;
   const missing = count - copied;
   toast(missing ? 'Faltan copias en el PC' : count ? 'Documentación guardada' : 'No se guardó ningún documento', `${summary}${missing && copyError ? ' ' + copyError : ''}`, !count ? 'error' : missing ? 'info' : 'ok');
-  if (count && data.repuestoId) setDocFilter('spare', data.repuestoId);
+  if (count && docLinkCount(data) > 1) setDocFilter('shared', '');
+  else if (count && data.repuestoId) setDocFilter('spare', data.repuestoId);
   else if (count && data.proveedorId) setDocFilter('supplier', data.proveedorId);
   else if (count && data.maquinaId) setDocFilter('machine', data.maquinaId);
+  else if (count && data.ownerType === 'general') setDocFilter('general', '');
   switchView('documents', false);
 }
 
@@ -6905,7 +6939,7 @@ function loadDB() {
 }
 const DOC_CATS = ['Manual', 'Plano', 'Catálogo', 'Ficha técnica', 'Certificado', 'Foto', 'Informe', 'Otro'];
 let state = loadDB();
-const ui = { view: 'dashboard', query: '', status: 'Todos', machine: 'Todos', operator: 'Todos', year: 'Todos', type: 'Todos', unsigned: false, sort: 'date-desc', layout: 'table', chart: 'count', plan: 'dates', calMonth: today().slice(0, 7), mqQuery: '', mqState: 'Todos', invQuery: '', invFilter: 'Todos', invSupplier: 'Todos', invMachine: 'Todos', docQuery: '', docMachine: 'Todos', docSupplier: 'Todos', docSpare: 'Todos', docCategory: 'Todas', docFilterMachine: '', opQuery: '', opType: 'Todos', opPartsFilter: '', selected: null, handle: null, lastFile: null, saveState: 'idle' };
+const ui = { view: 'dashboard', query: '', status: 'Todos', machine: 'Todos', operator: 'Todos', year: 'Todos', type: 'Todos', unsigned: false, sort: 'date-desc', layout: 'table', chart: 'count', plan: 'dates', calMonth: today().slice(0, 7), mqQuery: '', mqState: 'Todos', invQuery: '', invFilter: 'Todos', invSupplier: 'Todos', invMachine: 'Todos', docQuery: '', docScope: 'all', docMachine: 'Todos', docSupplier: 'Todos', docSpare: 'Todos', docCategory: 'Todas', docFilterMachine: '', opQuery: '', opType: 'Todos', opPartsFilter: '', selected: null, handle: null, lastFile: null, saveState: 'idle' };
 const DOC_MAX = 25 * 1024 * 1024;
 let folderHandle = null;
 let pendingDocs = [];
@@ -7159,9 +7193,9 @@ function buildTXT() {
   state.machines.forEach((m) => L.push(row([m.id, m.codigo, m.nombre, m.tipo, m.marca, m.modelo, m.serie, m.ubicacion, m.estado, m.criticidad, m.horometro, m.horometroRevision, m.intervaloHoras, m.intervaloDias, m.proximaRevision, m.notas, m.refExterna, m.fechaPuestaMarcha, m.fabricanteId || ''])));
   L.push(''); L.push('[REPUESTOS]'); L.push('id|codigo|nombre|proveedorId|stock|minimo|ubicacion|maquinaId|precio|notas|refExterna|maquinaIds');
   state.spares.forEach((s) => L.push(row([s.id, s.codigo, s.nombre, s.proveedorId || '', s.stock, s.minimo, s.ubicacion, spareMachineIds(s)[0] || '', s.precio, s.notas, s.refExterna, JSON.stringify(spareMachineIds(s))])));
-  L.push(''); L.push('[DOCUMENTOS]'); L.push('id|maquinaId|parteId|nombre|tipo|categoria|tamano|fecha|ruta|notas|proveedorId|repuestoId');
-  (state.documents || []).forEach((d) => L.push(row([d.id, d.maquinaId, d.parteId, d.nombre, d.tipo, d.categoria, d.tamano, d.fecha, d.ruta, d.notas, d.proveedorId || '', d.repuestoId || ''])));
-  L.push('# Nota: [DOCUMENTOS] guarda el índice. Los archivos se almacenan en IndexedDB y, si hay carpeta conectada, en GEMAO_documentos/CODIGO o GEMAO_documentos/PROVEEDORES/ID_PROVEEDOR.');
+  L.push(''); L.push('[DOCUMENTOS]'); L.push('id|maquinaId|parteId|nombre|tipo|categoria|tamano|fecha|ruta|notas|proveedorId|repuestoId|maquinaIds|proveedorIds|repuestoIds');
+  (state.documents || []).forEach((d) => L.push(row([d.id, docLinkIds(d,'maquinaId')[0] || '', d.parteId, d.nombre, d.tipo, d.categoria, d.tamano, d.fecha, d.ruta, d.notas, docLinkIds(d,'proveedorId')[0] || '', docLinkIds(d,'repuestoId')[0] || '', JSON.stringify(docLinkIds(d,'maquinaId')), JSON.stringify(docLinkIds(d,'proveedorId')), JSON.stringify(docLinkIds(d,'repuestoId'))])));
+  L.push('# Nota: [DOCUMENTOS] guarda el índice. Los archivos se almacenan en IndexedDB y, si hay carpeta conectada, en GEMAO_documentos (por ficha, Documentos o COMPARTIDOS). Los vínculos no duplican el archivo y la ruta original se conserva al editar.');
   L.push(''); L.push('[MOVIMIENTOS]'); L.push('id|fecha|spareId|tipo|cantidad|stock|parteId|operario|nota');
   (state.movements || []).forEach((x) => L.push(row([x.id, x.fecha, x.spareId, x.tipo, x.cantidad, x.stock, x.parteId, x.operario, x.nota])));
   L.push(''); L.push('[PARTES]'); L.push('id|codigo|fecha|maquinaId|operarioId|tipo|estado|prioridad|horas|coste|moCoste|materialesCoste|horometro|repuestos|checklist|descripcion|materiales|observaciones|firma|firmante|firmadoEn|firmaResp|firmanteResp|firmadoRespEn|actualizado');
@@ -7193,7 +7227,7 @@ function parseTXT(text) {
   const operators = (sec.OPERARIOS || []).map((r, i) => ({ id: r.id || uid('op'), nombre: r.nombre || `Operario ${i + 1}`, tipo: norm(r.tipo) === 'externo' ? 'Externo' : 'Interno', empresa: r.empresa || '', empresaId: r.empresaid || '', rol: r.rol || '', email: r.email || '', telefono: r.telefono || '', color: /^#[0-9a-f]{6}$/i.test(r.color || '') ? r.color : '#4F7FA8', activo: norm(r.activo) !== 'no' && r.activo !== 'false', notas: r.notas || '', creado: now() }));
   const spares = (sec.REPUESTOS || []).map((r, i) => ({ id: r.id || uid('rp'), codigo: r.codigo || `RP-${i + 1}`, nombre: r.nombre || 'Repuesto', proveedorId: r.proveedorid || '', proveedor: r.proveedor || '', stock: Math.round(num(r.stock)), minimo: Math.round(num(r.minimo)), ubicacion: r.ubicacion || '', maquinaId: r.maquinaid || '', maquinaIds: spareMachineIds({maquinaIds:r.maquinaids,maquinaId:r.maquinaid}), precio: num(r.precio), notas: r.notas || '', refExterna: r.refexterna || '' }));
   const movements = (sec.MOVIMIENTOS || []).map((r) => ({ id: r.id || uid('mov'), fecha: r.fecha || now(), spareId: r.spareid || '', tipo: r.tipo || 'Ajuste', cantidad: num(r.cantidad), stock: num(r.stock), parteId: r.parteid || '', operario: r.operario || '', nota: r.nota || '' }));
-  const documents = (sec.DOCUMENTOS || []).map((r, i) => ({ id: r.id || uid('doc'), maquinaId: r.maquinaid || '', proveedorId: r.proveedorid || '', repuestoId: r.repuestoid || '', parteId: r.parteid || '', nombre: r.nombre || `Documento ${i + 1}`, tipo: r.tipo || '', categoria: r.categoria || 'Otro', tamano: num(r.tamano), fecha: r.fecha || now(), ruta: r.ruta || '', notas: r.notas || '' }));
+  const documents = (sec.DOCUMENTOS || []).map((r, i) => ({ id: r.id || uid('doc'), ...docLinkFields({maquinaId:r.maquinaid,proveedorId:r.proveedorid,repuestoId:r.repuestoid,maquinaIds:r.maquinaids,proveedorIds:r.proveedorids,repuestoIds:r.repuestoids}), parteId: r.parteid || '', nombre: r.nombre || `Documento ${i + 1}`, tipo: r.tipo || '', categoria: r.categoria || 'Otro', tamano: num(r.tamano), fecha: r.fecha || now(), ruta: r.ruta || '', notas: r.notas || '' }));
   const parts = sec.PARTES.map((r, i) => ({ id: r.id || `part-${Date.now()}-${i}`, codigo: r.codigo || `OT-${(r.fecha || today()).slice(0, 4)}-${i + 1}`, fecha: r.fecha || today(), maquinaId: r.maquinaid || '', operarioId: r.operarioid || '', tipo: r.tipo || 'Preventivo', estado: r.estado || 'Pendiente', prioridad: r.prioridad || 'Media', horas: num(r.horas), coste: num(r.coste), moCoste: num(r.mocoste), materialesCoste: num(r.materialescoste), horometro: num(r.horometro), repuestos: r.repuestos || '', checklist: r.checklist ? r.checklist.split('+').filter(Boolean) : [], descripcion: r.descripcion || '', materiales: r.materiales || '', observaciones: r.observaciones || '', firma: r.firma || '', firmante: r.firmante || '', firmadoEn: r.firmadoen || '', firmaResp: r.firmaresp || '', firmanteResp: r.firmanteresp || '', firmadoRespEn: r.firmadorespen || '', actualizado: r.actualizado || '' }));
   const merged = normalizeDB({ perfil: { operario: perfilRow.operario, puesto: perfilRow.puesto, empresa: perfilRow.empresa, planta: perfilRow.planta, urlBase: perfilRow.urlbase, email: perfilRow.email, telefono: perfilRow.telefono, tarifaHora: num(perfilRow.tarifahora) }, suppliers, operators, machines, spares, movements, parts, documents, water: waReadTXT(sec), cold: ctReadTXT(sec), scheduled: pmReadTXT(sec), catalogImports: imReadLogTXT(sec), purchases: puReadTXT(sec) });
   merged.spares.forEach((s) => {
@@ -7205,7 +7239,7 @@ function parseTXT(text) {
     }
     delete s.proveedor;
   });
-  Object.defineProperty(merged,'_catalogColumns',{value:{machines:catalogColumns.MAQUINAS||[],suppliers:catalogColumns.PROVEEDORES||[],spares:catalogColumns.REPUESTOS||[],operators:catalogColumns.OPERARIOS||[]},enumerable:false});
+  Object.defineProperty(merged,'_catalogColumns',{value:{machines:catalogColumns.MAQUINAS||[],suppliers:catalogColumns.PROVEEDORES||[],spares:catalogColumns.REPUESTOS||[],operators:catalogColumns.OPERARIOS||[],documents:catalogColumns.DOCUMENTOS||[]},enumerable:false});
   return merged;
 }
 function applyImport(data, mode) {
@@ -7213,8 +7247,8 @@ function applyImport(data, mode) {
   try {
     const incomingScheduled = data.scheduled == null ? pmEmpty() : pmValidate(data.scheduled);
     const inc = normalizeDB({ ...data, scheduled: incomingScheduled }); ctValidate(inc.cold);
-    const extraFields={machines:['refExterna','fechaPuestaMarcha','fabricanteId'],suppliers:['codigo','nif','direccion','refExterna','web'],spares:['refExterna','maquinaIds'],operators:['empresaId']};
-    const merge = (cur, incoming, kind) => { const map = new Map(cur.map(x=>[x.id,x])); for(const item of incoming){const old=map.get(item.id),copy={...item};if(old&&data._catalogColumns?.[kind]){for(const field of extraFields[kind]||[]){if(!data._catalogColumns[kind].includes(norm(field)))copy[field]=old[field]??'';}}map.set(item.id,copy);}return [...map.values()]; };
+    const extraFields={machines:['refExterna','fechaPuestaMarcha','fabricanteId'],suppliers:['codigo','nif','direccion','refExterna','web'],spares:['refExterna','maquinaIds'],operators:['empresaId'],documents:['maquinaIds','proveedorIds','repuestoIds']};
+    const merge = (cur, incoming, kind) => { const map = new Map(cur.map(x=>[x.id,x])); for(const item of incoming){const old=map.get(item.id),copy={...item};if(old&&data._catalogColumns?.[kind]){for(const field of extraFields[kind]||[]){if(!data._catalogColumns[kind].includes(norm(field)))copy[field]=kind==='documents'?docLinkIds(old,field.slice(0,-1)):(old[field]??'');}}if(kind==='documents')Object.assign(copy,docLinkFields(copy));map.set(item.id,copy);}return [...map.values()]; };
     let next;
     if (mode === 'replace') next = inc;
     else {
@@ -7898,23 +7932,88 @@ function partModal(id = null, preset = {}) {
 }
 
 /* ---------- documentación por máquina ---------- */
-function supplierDocsCount(id) { return (state.documents || []).filter(d => d.proveedorId === id).length; }
+/* Documentos compartidos: una ficha y un archivo, con múltiples vínculos. */
+function docLinkIds(doc, field) {
+  let ids = doc?.[field + 's'];
+  if (ids === undefined || ids === null || ids === '') ids = doc?.[field] ? [doc[field]] : [];
+  else if (typeof ids === 'string') {
+    try { ids = JSON.parse(ids); } catch (_) { throw new Error('Lista de vínculos de documento dañada: ' + field + 's.'); }
+  }
+  if (!Array.isArray(ids) || ids.some(id => typeof id !== 'string')) throw new Error('Vínculos de documento no válidos: ' + field + 's.');
+  return [...new Set(ids.map(id => id.trim()).filter(Boolean))];
+}
+function docLinkFields(doc) {
+  const out = {};
+  for (const field of ['maquinaId','proveedorId','repuestoId']) {
+    const ids = docLinkIds(doc, field); out[field + 's'] = ids; out[field] = ids[0] || '';
+  }
+  return out;
+}
+function docLinkCount(doc) { return ['maquinaId','proveedorId','repuestoId'].reduce((n,f) => n + docLinkIds(doc,f).length,0); }
+function docHasLink(doc, field, id) { return docLinkIds(doc, field).includes(id); }
+function docLinkText(doc) {
+  const labels = [];
+  for (const [field, get, type] of [['maquinaId',getMachine,'Máquina'],['proveedorId',getSupplier,'Proveedor'],['repuestoId',getSpare,'Recambio']]) {
+    for (const id of docLinkIds(doc, field)) { const item = get(id); labels.push(type + ': ' + (item ? [item.codigo,item.nombre].filter(Boolean).join(' · ') : id + ' (no disponible)')); }
+  }
+  return labels.join('; ');
+}
+function docLinksLocked(doc) {
+  return Boolean(doc.parteId || ctDB().graphs.some(g => g.docId === doc.id) || waDB().records.some(r => r.attachmentId === doc.id));
+}
+function docLinkPickerHTML(doc = {}) {
+  const groups = [['maquinaId','Máquinas',state.machines],['proveedorId','Proveedores',state.suppliers],['repuestoId','Recambios',state.spares]];
+  return `<div class="doc-links-picker" data-doc-links><div class="field"><label>Buscar fichas para vincular</label><input class="input" type="search" data-doc-link-search placeholder="Nombre o código de máquina, proveedor o recambio…" aria-label="Buscar fichas para vincular al documento"></div><p class="hint">Marca todas las fichas que deban compartir el documento. Puedes combinar máquinas, proveedores y recambios. Se guarda un solo archivo.</p><div class="doc-links-groups">${groups.map(([field,title,records]) => {
+    const selected = docLinkIds(doc,field);
+    const items = records.slice().sort((a,b) => a.nombre.localeCompare(b.nombre,LOCALE));
+    for (const id of selected) if (!items.some(x => x.id === id)) items.push({id,codigo:id,nombre:'Ficha no disponible'});
+    return `<fieldset class="doc-links-group"><legend>${title}</legend><div class="doc-links-list">${items.map(x => `<label class="doc-link-row" data-doc-link-row><input type="checkbox" name="doc-${field}" data-doc-link="${field}" value="${esc(x.id)}" ${selected.includes(x.id) ? 'checked' : ''}><span>${esc([x.codigo,x.nombre].filter(Boolean).join(' · '))}</span></label>`).join('') || '<span class="hint">No hay fichas disponibles.</span>'}<span class="hint" data-doc-link-empty hidden>Sin coincidencias en este grupo.</span></div></fieldset>`;
+  }).join('')}</div><div class="doc-links-foot"><span class="hint" role="status" aria-live="polite" data-doc-link-count></span><button type="button" class="btn btn-ghost btn-xs" data-doc-link-clear>Desmarcar todas</button></div></div>`;
+}
+function docLinkPickerRead(root) {
+  const value = {};
+  for (const field of ['maquinaId','proveedorId','repuestoId']) value[field + 's'] = [...root.querySelectorAll(`[data-doc-link="${field}"]:checked`)].map(x => x.value);
+  return docLinkFields(value);
+}
+function bindDocLinkPicker(root, onChange = () => {}) {
+  const picker = root.querySelector('[data-doc-links]'); if (!picker) return;
+  const update = () => {
+    const values = docLinkPickerRead(picker), total = docLinkCount(values);
+    picker.querySelector('[data-doc-link-count]').textContent = total ? `${values.maquinaIds.length} máquina(s) · ${values.proveedorIds.length} proveedor(es) · ${values.repuestoIds.length} recambio(s)` : 'Sin vínculos: Documentos varios.';
+    onChange();
+  };
+  picker.querySelectorAll('[data-doc-link]').forEach(x => x.addEventListener('change',update));
+  picker.querySelector('[data-doc-link-clear]').onclick = () => { picker.querySelectorAll('[data-doc-link]').forEach(x => x.checked = false); update(); };
+  picker.querySelector('[data-doc-link-search]').oninput = e => {
+    const query = fsNorm(e.target.value);
+    picker.querySelectorAll('.doc-links-group').forEach(group => {
+      let shown = 0;
+      group.querySelectorAll('[data-doc-link-row]').forEach(row => { row.hidden = !fsMatch(row.textContent,query); if (!row.hidden) shown++; });
+      group.querySelector('[data-doc-link-empty]').hidden = !query || shown > 0;
+    });
+  };
+  update();
+}
+
+function supplierDocsCount(id) { return (state.documents || []).filter(d => docHasLink(d,'proveedorId',id)).length; }
 function countDocsBy(field) {
   const counts = new Map();
-  for (const doc of state.documents || []) if (doc[field]) counts.set(doc[field], (counts.get(doc[field]) || 0) + 1);
+  for (const doc of state.documents || []) for (const id of docLinkIds(doc,field)) counts.set(id, (counts.get(id) || 0) + 1);
   return counts;
 }
+function docIsGeneral(doc) { return !docLinkCount(doc) && !doc.parteId; }
 function docOwnerLabel(doc) {
-  if (doc.repuestoId) return getSpare(doc.repuestoId)?.nombre || 'Recambio no disponible';
-  return doc.proveedorId ? getSupplier(doc.proveedorId)?.nombre || 'Proveedor no disponible' : getMachine(doc.maquinaId)?.nombre || 'Sin máquina';
+  if (docIsGeneral(doc)) return 'Documentos varios';
+  return docLinkText(doc) || (doc.parteId ? 'Documento del parte' : 'Sin asociación');
 }
 function setDocFilter(kind, id, resetSearch = true) {
+  ui.docScope = kind === 'general' ? 'general' : kind === 'shared' ? 'shared' : kind === 'linked' ? 'linked' : 'all';
   ui.docMachine = kind === 'machine' ? id : 'Todos';
   ui.docSupplier = kind === 'supplier' ? id : 'Todos';
   ui.docSpare = kind === 'spare' ? id : 'Todos';
   if (resetSearch) { ui.docCategory = 'Todas'; ui.docQuery = ''; }
 }
-function defaultDocOwnerType() { return ui.docSpare !== 'Todos' ? 'spare' : ui.docSupplier !== 'Todos' ? 'supplier' : 'machine'; }
+function defaultDocOwnerType() { if (ui.docScope === 'shared') return 'shared'; if (ui.docScope === 'general' || (!state.machines.length && !state.suppliers.length && !state.spares.length)) return 'general'; return ui.docSpare !== 'Todos' ? 'spare' : ui.docSupplier !== 'Todos' ? 'supplier' : 'machine'; }
 function spareDocsButton(id, count = countDocsBy('repuestoId').get(id) || 0) {
   return `<button type="button" class="btn btn-ghost btn-xs" data-doc-spare="${esc(id)}" title="Ver documentos del recambio">${ico('folder')}Documentos (${count})</button>`;
 }
@@ -7923,11 +8022,11 @@ function supplierDocsButton(id, n = supplierDocsCount(id)) {
 }
 function docsFiltered() {
   const q = ui.docQuery.trim().toLowerCase();
-  return (state.documents || []).filter((d) => ui.docCategory === 'Todas' || d.categoria === ui.docCategory)
-    .filter((d) => ui.docMachine === 'Todos' || d.maquinaId === ui.docMachine)
-    .filter((d) => ui.docSupplier === 'Todos' || d.proveedorId === ui.docSupplier)
-    .filter((d) => ui.docSpare === 'Todos' || d.repuestoId === ui.docSpare)
-    .filter((d) => !q || [d.nombre, d.notas, d.categoria, docOwnerLabel(d), getSupplier(d.proveedorId)?.codigo, getSpare(d.repuestoId)?.codigo, getMachine(d.maquinaId)?.codigo].join(' ').toLowerCase().includes(q))
+  return (state.documents || []).filter(d => ui.docScope === 'general' ? docIsGeneral(d) : ui.docScope === 'linked' ? !docIsGeneral(d) : ui.docScope === 'shared' ? docLinkCount(d) > 1 : true).filter((d) => ui.docCategory === 'Todas' || d.categoria === ui.docCategory)
+    .filter((d) => ui.docMachine === 'Todos' || docHasLink(d,'maquinaId',ui.docMachine))
+    .filter((d) => ui.docSupplier === 'Todos' || docHasLink(d,'proveedorId',ui.docSupplier))
+    .filter((d) => ui.docSpare === 'Todos' || docHasLink(d,'repuestoId',ui.docSpare))
+    .filter((d) => !q || [d.nombre, d.notas, d.categoria, docOwnerLabel(d)].join(' ').toLowerCase().includes(q))
     .sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)));
 }
 function docIcon(doc) {
@@ -7939,7 +8038,7 @@ function docIcon(doc) {
 function docCardHTML(doc) {
   const owner = docOwnerLabel(doc);
   const ext = (doc.nombre.split('.').pop() || 'file').slice(0, 5).toUpperCase();
-  return `<article class="doc-card" data-doc-card="${doc.id}"><div class="doc-thumb" data-open-doc="${doc.id}" title="Abrir ${esc(doc.nombre)}"><span class="doc-cat">${esc(doc.categoria)}</span><div class="doc-ico" data-doc-thumb="${doc.id}">${ico(docIcon(doc))}<span class="doc-ext">${esc(ext)}</span></div></div><div class="doc-body"><span class="doc-name" title="${esc(doc.nombre)}">${esc(doc.nombre)}</span><span class="doc-machine" title="${esc(owner)}">${ico(doc.repuestoId ? 'box' : doc.proveedorId ? 'briefcase' : 'cog')}${esc(owner)}${doc.ruta ? ' · ' + ico('folder') : ''}</span><span class="doc-meta"><span>${bytesFmt(doc.tamano)}</span><span>${fmtD(doc.fecha.slice(0, 10))}</span></span>${doc.notas ? `<span class="doc-machine" title="${esc(doc.notas)}">${esc(doc.notas)}</span>` : ''}<div class="doc-actions"><button type="button" class="btn btn-lime btn-xs" data-open-doc="${doc.id}">${ico('eye')}Abrir</button><button type="button" class="icon-btn sm" data-download-doc="${doc.id}" title="Descargar y abrir con la app del PC" aria-label="Descargar">${ico('download')}</button><button type="button" class="icon-btn sm" data-edit-doc="${doc.id}" title="Editar ficha" aria-label="Editar">${ico('pencil')}</button><button type="button" class="icon-btn sm danger" data-del-doc="${doc.id}" title="Eliminar" aria-label="Eliminar">${ico('trash')}</button></div></div></article>`;
+  return `<article class="doc-card" data-doc-card="${doc.id}"><div class="doc-thumb" data-open-doc="${doc.id}" title="Abrir ${esc(doc.nombre)}"><span class="doc-cat">${esc(doc.categoria)}</span><div class="doc-ico" data-doc-thumb="${doc.id}">${ico(docIcon(doc))}<span class="doc-ext">${esc(ext)}</span></div></div><div class="doc-body"><span class="doc-name" title="${esc(doc.nombre)}">${esc(doc.nombre)}</span><span class="doc-machine" title="${esc(owner)}">${ico(docIsGeneral(doc) ? 'folder' : doc.repuestoId ? 'box' : doc.proveedorId ? 'briefcase' : 'cog')}${esc(owner)}${docLinkCount(doc) > 1 ? ' · Compartido (' + docLinkCount(doc) + ')' : ''}${doc.ruta ? ' · ' + ico('folder') : ''}</span><span class="doc-meta"><span>${bytesFmt(doc.tamano)}</span><span>${fmtD(doc.fecha.slice(0, 10))}</span></span>${doc.notas ? `<span class="doc-machine" title="${esc(doc.notas)}">${esc(doc.notas)}</span>` : ''}<div class="doc-actions"><button type="button" class="btn btn-lime btn-xs" data-open-doc="${doc.id}">${ico('eye')}Abrir</button><button type="button" class="icon-btn sm" data-download-doc="${doc.id}" title="Descargar y abrir con la app del PC" aria-label="Descargar">${ico('download')}</button><button type="button" class="icon-btn sm" data-edit-doc="${doc.id}" title="Editar ficha" aria-label="Editar">${ico('pencil')}</button><button type="button" class="icon-btn sm danger" data-del-doc="${doc.id}" title="Eliminar" aria-label="Eliminar">${ico('trash')}</button></div></div></article>`;
 }
 async function readDocumentBlob(doc) {
   const blob = await idbGet(doc.id).catch(() => null);
@@ -8047,24 +8146,30 @@ function syncDocsChrome() {
     pill.innerHTML = `<i class="dot" style="background:${folderHandle ? '#1C6A50' : '#98A29A'}"></i>${folderHandle ? esc(folderHandle.name) : rememberedFolder ? `${esc(rememberedFolder.name)} · permiso pendiente` : folderBusy ? 'Comprobando carpeta…' : 'Sin carpeta conectada'}`;
   }
   const mini = document.getElementById('docsMiniStats');
-  if (mini) mini.innerHTML = [['folder', total, 'Documentos'], ['hardhat', size, 'Tamaño total'], ['cog', new Set((state.documents || []).map((d) => d.maquinaId)).size, 'Máquinas con docs'], ['cloud', folderHandle ? 'Sí' : 'No', 'Carpeta del PC']].map(([i, v, l]) => `<div class="mini-stat"><span class="ms-icon">${ico(i)}</span><div><div class="ms-val">${esc(i === 'hardhat' ? bytesFmt(size) : v)}</div><div class="ms-label">${l}</div></div></div>`).join('');
+  if (mini) mini.innerHTML = [['folder', total, 'Documentos'], ['hardhat', size, 'Tamaño total'], ['cog', new Set((state.documents || []).flatMap(d => docLinkIds(d,'maquinaId'))).size, 'Máquinas con docs'], ['cloud', folderHandle ? 'Sí' : 'No', 'Carpeta del PC']].map(([i, v, l]) => `<div class="mini-stat"><span class="ms-icon">${ico(i)}</span><div><div class="ms-val">${esc(i === 'hardhat' ? bytesFmt(size) : v)}</div><div class="ms-label">${l}</div></div></div>`).join('');
 }
 function renderDocs() {
   if (!document.getElementById('view-documents')) return;
   syncDocsChrome();
+  const scope = document.getElementById('docScopeFilter');
+  if (scope) {
+    const general = state.documents.filter(docIsGeneral).length;
+    scope.innerHTML = `<option value="all">Todos los documentos (${state.documents.length})</option><option value="general">Documentos varios (${general})</option><option value="linked">Vinculados a fichas (${state.documents.length - general})</option><option value="shared">Compartidos (${state.documents.filter(d => docLinkCount(d) > 1).length})</option>`;
+    scope.value = ui.docScope;
+  }
+  for (const id of ['docMachineFilter','docSupplierFilter','docSpareFilter']) { const el = document.getElementById(id); if (el) el.disabled = ui.docScope === 'general'; }
   const cats = document.getElementById('docCategoryFilters');
   if (cats) cats.innerHTML = [['Todas', (state.documents || []).length], ...DOC_CATS.map((c) => [c, (state.documents || []).filter((d) => d.categoria === c).length])].map(([c, n]) => `<button type="button" class="pill${ui.docCategory === c ? ' active' : ''}" data-doc-cat="${esc(c)}">${esc(c)}<span class="pc">${n}</span></button>`).join('');
   const mf = document.getElementById('docMachineFilter');
   if (mf) {
-    const opts = [{ id: 'Todos', n: `Todas las máquinas (${(state.documents || []).length})` }, ...state.machines.map((m) => ({ id: m.id, n: `${m.nombre} · ${(state.documents || []).filter((d) => d.maquinaId === m.id).length}` }))];
+    const opts = [{ id: 'Todos', n: `Todas las máquinas (${(state.documents || []).length})` }, ...state.machines.map((m) => ({ id: m.id, n: `${m.nombre} · ${(state.documents || []).filter((d) => docHasLink(d,'maquinaId',m.id)).length}` }))];
     if (!opts.some((o) => o.id === ui.docMachine)) ui.docMachine = 'Todos';
     mf.innerHTML = opts.map((o) => `<option value="${esc(o.id)}">${esc(o.n)}</option>`).join('');
     mf.value = ui.docMachine;
   }
   const sf = document.getElementById('docSupplierFilter');
   if (sf) {
-    const counts = new Map();
-    for (const d of state.documents || []) if (d.proveedorId) counts.set(d.proveedorId, (counts.get(d.proveedorId) || 0) + 1);
+    const counts = countDocsBy('proveedorId');
     if (ui.docSupplier !== 'Todos' && !getSupplier(ui.docSupplier)) ui.docSupplier = 'Todos';
     sf.innerHTML = '<option value="Todos">Todos los proveedores</option>' + state.suppliers.slice().sort((a,b) => a.nombre.localeCompare(b.nombre, LOCALE)).map(s => `<option value="${esc(s.id)}">${esc(s.nombre)} · ${counts.get(s.id) || 0}</option>`).join('');
     sf.value = ui.docSupplier;
@@ -8083,7 +8188,7 @@ function renderDocs() {
   const empty = document.getElementById('docsEmpty');
   if (empty) {
     empty.hidden = list.length > 0;
-    empty.innerHTML = list.length ? '' : `<div class="card"><div class="empty"><div class="empty-ic">${ico('folder')}</div><strong>${(state.documents || []).length ? 'Sin documentos con esos filtros' : 'Sin documentación todavía'}</strong><p>${(state.documents || []).length ? 'Cambia de máquina, proveedor, recambio, categoría o búsqueda.' : 'Arrastra manuales, planos, certificados o fotos de averías. Quedarán organizados por máquina.'}</p><button class="btn btn-lime btn-xs" id="docEmptyUpload">${ico('upload')}Subir el primer archivo</button></div></div>`;
+    empty.innerHTML = list.length ? '' : `<div class="card"><div class="empty"><div class="empty-ic">${ico('folder')}</div><strong>${(state.documents || []).length ? 'Sin documentos con esos filtros' : 'Sin documentación todavía'}</strong><p>${(state.documents || []).length ? 'Cambia el grupo, máquina, proveedor, recambio, categoría o búsqueda.' : 'Arrastra manuales, planos, certificados o fotos de averías. Puedes vincularlos a una ficha o guardarlos en Documentos varios.'}</p><button class="btn btn-lime btn-xs" id="docEmptyUpload">${ico('upload')}Subir el primer archivo</button></div></div>`;
   }
   hydrateThumbs(list);
 }
@@ -8124,17 +8229,19 @@ function docUploadModal(files = [], draft = {}) {
     state.machines.slice().sort((a, b) => a.nombre.localeCompare(b.nombre, LOCALE)).map(m => `<option value="${esc(m.id)}">${esc(m.codigo)} · ${esc(m.nombre)}</option>`).join('');
   const supplierOptions = '<option value="">Selecciona un proveedor</option>' + state.suppliers.slice().sort((a,b) => a.nombre.localeCompare(b.nombre, LOCALE)).map(s => `<option value="${esc(s.id)}">${esc(s.codigo ? s.codigo + ' · ' : '')}${esc(s.nombre)}</option>`).join('');
   const spareOptions = '<option value="">Selecciona un recambio</option>' + state.spares.slice().sort((a,b) => a.nombre.localeCompare(b.nombre, LOCALE)).map(r => `<option value="${esc(r.id)}">${esc(r.codigo)} · ${esc(r.nombre)}</option>`).join('');
-  openModal(`<form class="modal md" id="docForm" novalidate><div class="modal-head"><div style="width:33px;height:33px;border-radius:9px;display:grid;place-items:center;background:var(--lime);color:var(--ink)">${ico('folder')}</div><div class="mh-main"><div class="mh-eyebrow">Gestión documental</div><h2>${pendingDocs.length ? 'Subir documentación' : 'Añadir documentos'}</h2><p>${folderHandle ? `Se guardarán también en la carpeta «${esc(folderHandle.name)}» de tu PC.` : rememberedFolder ? `Al guardar podrás autorizar «${esc(rememberedFolder.name)}» para copiar también al PC.` : 'Se guardan en este navegador. Conecta una carpeta para copiarlos también al PC.'}</p></div><button type="button" class="icon-btn" data-close aria-label="Cerrar">${ico('x')}</button></div><div class="modal-body"><div class="doc-drop" id="docModalDrop" style="border-bottom:1px solid var(--line)"><span class="doc-drop-icon">${ico('upload')}</span><div><strong>${pendingDocs.length ? pendingDocs.length + ' archivo(s) seleccionado(s)' : 'Arrastra archivos aquí'}</strong><p>Imágenes, PDF, Word, Excel, TXT… Máximo 25 MB por archivo. <button type="button" class="link-btn" id="docPickBtn">Elegir archivos</button></p></div></div><div class="doc-files-box" id="docFileList">${rows}</div><div class="form-grid" style="margin-top:12px"><div class="field"><label for="docOwnerType">Asignar a</label><select class="select" id="docOwnerType" name="ownerType"><option value="machine">Máquina</option><option value="supplier">Proveedor</option><option value="spare">Recambio</option></select></div><div class="field" id="docMachineField"><label>Máquina <span class="req">*</span></label><select class="select" name="maquinaId">${machineOptions}</select></div><div class="field" id="docSupplierField" hidden><label>Proveedor <span class="req">*</span></label><select class="select" name="proveedorId" disabled>${supplierOptions}</select></div><div class="field" id="docSpareField" hidden><label>Recambio <span class="req">*</span></label><select class="select" name="repuestoId" data-fs-kind="spares" disabled>${spareOptions}</select></div><div class="field"><label>Categoría</label><select class="select" name="categoria">${DOC_CATS.map((c) => `<option ${c === 'Manual' ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div><div class="field span-2"><label>Notas</label><textarea class="textarea" name="notas" rows="2" placeholder="Ej. Manual del fabricante, plano eléctrico revisión B, foto de la avería…"></textarea></div></div><div class="form-error" id="docErr" style="margin-top:10px">${ico('alert')}<span></span></div><div class="sig-notice">${ico('info')} El TXT guarda el índice y la ruta. Los archivos se almacenan en este navegador y, si conectas carpeta, en <code>GEMAO_documentos</code>. La carpeta de la máquina, del proveedor o del recambio se crea al guardar si no existe.</div></div><div class="modal-foot"><span class="foot-note">${ico('shield')} Tus archivos no salen de tu equipo</span><button type="button" class="btn btn-ghost" data-close>Cancelar</button><button type="submit" class="btn btn-lime" disabled>${ico('check')}Guardar documentación</button></div><input type="file" id="docModalInput" multiple hidden></form>`);
+  openModal(`<form class="modal md" id="docForm" novalidate><div class="modal-head"><div style="width:33px;height:33px;border-radius:9px;display:grid;place-items:center;background:var(--lime);color:var(--ink)">${ico('folder')}</div><div class="mh-main"><div class="mh-eyebrow">Gestión documental</div><h2>${pendingDocs.length ? 'Subir documentación' : 'Añadir documentos'}</h2><p>${folderHandle ? `Se guardarán también en la carpeta «${esc(folderHandle.name)}» de tu PC.` : rememberedFolder ? `Al guardar podrás autorizar «${esc(rememberedFolder.name)}» para copiar también al PC.` : 'Se guardan en este navegador. Conecta una carpeta para copiarlos también al PC.'}</p></div><button type="button" class="icon-btn" data-close aria-label="Cerrar">${ico('x')}</button></div><div class="modal-body"><div class="doc-drop" id="docModalDrop" style="border-bottom:1px solid var(--line)"><span class="doc-drop-icon">${ico('upload')}</span><div><strong>${pendingDocs.length ? pendingDocs.length + ' archivo(s) seleccionado(s)' : 'Arrastra archivos aquí'}</strong><p>Imágenes, PDF, Word, Excel, TXT… Máximo 25 MB por archivo. <button type="button" class="link-btn" id="docPickBtn">Elegir archivos</button></p></div></div><div class="doc-files-box" id="docFileList">${rows}</div><div class="form-grid" style="margin-top:12px"><div class="field"><label for="docOwnerType">Asignar a</label><select class="select" id="docOwnerType" name="ownerType"><option value="machine">Máquina</option><option value="supplier">Proveedor</option><option value="spare">Recambio</option><option value="general">Documentos varios · sin vincular</option><option value="shared">Varias fichas · documento compartido</option></select></div><div class="field span-2" id="docSharedField" hidden>${docLinkPickerHTML(draft)}</div><div class="field" id="docMachineField"><label>Máquina <span class="req">*</span></label><select class="select" name="maquinaId">${machineOptions}</select></div><div class="field" id="docSupplierField" hidden><label>Proveedor <span class="req">*</span></label><select class="select" name="proveedorId" disabled>${supplierOptions}</select></div><div class="field" id="docSpareField" hidden><label>Recambio <span class="req">*</span></label><select class="select" name="repuestoId" data-fs-kind="spares" disabled>${spareOptions}</select></div><div class="field"><label>Categoría</label><select class="select" name="categoria">${DOC_CATS.map((c) => `<option ${c === 'Manual' ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div><div class="field span-2"><label>Notas</label><textarea class="textarea" name="notas" rows="2" placeholder="Ej. Manual del fabricante, plano eléctrico revisión B, foto de la avería…"></textarea></div></div><div class="form-error" id="docErr" style="margin-top:10px">${ico('alert')}<span></span></div><div class="sig-notice">${ico('info')} El TXT guarda el índice y la ruta. Los archivos se almacenan en este navegador y, si conectas carpeta, en <code>GEMAO_documentos</code>. Las carpetas se crean al guardar. Para <strong>Documentos varios</strong> se utiliza <code>GEMAO_documentos/Documentos/</code>, sin vincular el archivo a ninguna ficha. Los nuevos archivos con varios vínculos se guardan una sola vez en <code>GEMAO_documentos/COMPARTIDOS/</code>.</div></div><div class="modal-foot"><span class="foot-note">${ico('shield')} Tus archivos no salen de tu equipo</span><button type="button" class="btn btn-ghost" data-close>Cancelar</button><button type="submit" class="btn btn-lime" disabled>${ico('check')}Guardar documentación</button></div><input type="file" id="docModalInput" multiple hidden></form>`);
   const form = $('#docForm');
   const { ownerType, maquinaId: machine, proveedorId: supplier, repuestoId: spare, categoria, notas } = form.elements;
-  ownerType.value = ['supplier', 'spare'].includes(draft.ownerType) ? draft.ownerType : 'machine';
+  ownerType.value = ['machine', 'supplier', 'spare', 'general', 'shared'].includes(draft.ownerType) ? draft.ownerType : defaultDocOwnerType();
   machine.value = draft.maquinaId || '';
   supplier.value = draft.proveedorId || '';
   spare.value = draft.repuestoId || '';
   if (draft.categoria) categoria.value = draft.categoria;
+  else if (ownerType.value === 'general') categoria.value = 'Otro';
   notas.value = draft.notas || '';
   const replaceFiles = (files2) => {
-    const values = { ownerType: ownerType.value, maquinaId: machine.value, proveedorId: supplier.value, repuestoId: spare.value, categoria: categoria.value, notas: notas.value };
+    const picked = docLinkPickerRead(form);
+    const values = { ownerType: ownerType.value, maquinaId: machine.value, proveedorId: supplier.value, repuestoId: spare.value, maquinaIds:picked.maquinaIds, proveedorIds:picked.proveedorIds, repuestoIds:picked.repuestoIds, categoria: categoria.value, notas: notas.value };
     closeModal(); docUploadModal(files2, values);
   };
   const input = $('#docModalInput');
@@ -8148,17 +8255,19 @@ function docUploadModal(files = [], draft = {}) {
   drop.addEventListener('drop', (e) => { e.preventDefault(); drop.classList.remove('dragover'); const files2 = Array.from(e.dataTransfer.files || []); if (files2.length) replaceFiles(files2); });
   const submit = form.querySelector('[type=submit]');
   let saving = false;
-  const selectedOwner = () => ownerType.value === 'spare' ? getSpare(spare.value) : ownerType.value === 'supplier' ? getSupplier(supplier.value) : getMachine(machine.value);
+  const selectedOwner = () => ownerType.value === 'shared' ? docLinkCount(docLinkPickerRead(form)) > 0 : ownerType.value === 'general' ? true : ownerType.value === 'spare' ? getSpare(spare.value) : ownerType.value === 'supplier' ? getSupplier(supplier.value) : getMachine(machine.value);
   const syncSave = () => {
     const kind = ownerType.value;
+    $('#docSharedField').hidden = kind !== 'shared';
     for (const [select, field, type] of [[machine, 'docMachineField', 'machine'], [supplier, 'docSupplierField', 'supplier'], [spare, 'docSpareField', 'spare']]) {
       select.disabled = kind !== type;
       $('#' + field).hidden = select.disabled;
       const context = fsByElement.get(select);
       if (context) fsSync(context);
     }
-    submit.disabled = saving || !selectedOwner();
+    submit.disabled = saving || !selectedOwner() || !pendingDocs.some(file => file.size <= DOC_MAX);
   };
+  bindDocLinkPicker(form,syncSave);
   for (const select of [ownerType, machine, supplier, spare]) select.addEventListener('change', syncSave);
   syncSave();
   form.onsubmit = (e) => {
@@ -8172,25 +8281,32 @@ function docUploadModal(files = [], draft = {}) {
     if (saving) return;
     saving = true;
     syncSave();
-    saveDocuments(pendingDocs, { maquinaId, proveedorId, repuestoId, categoria: String(f.get('categoria') || 'Otro'), notas: String(f.get('notas') || '').trim() });
+    const links = ownerType.value === 'shared' ? docLinkPickerRead(form) : docLinkFields({maquinaId,proveedorId,repuestoId});
+    saveDocuments(pendingDocs, { ownerType: ownerType.value, ...links, categoria: String(f.get('categoria') || 'Otro'), notas: String(f.get('notas') || '').trim() });
   };
 }
 function editDocModal(id) {
-  const graph = ctDB().graphs.find((g) => g.docId === id); if (graph) { ctGraphMeta(graph.id); return; }
-  const doc = (state.documents || []).find((d) => d.id === id); if (!doc) return;
-  const machineOptions = state.machines.slice().sort((a, b) => a.nombre.localeCompare(b.nombre, LOCALE)).map((m) => `<option value="${m.id}" ${m.id === doc.maquinaId ? 'selected' : ''}>${esc(m.codigo)} · ${esc(m.nombre)}</option>`).join('');
-  openModal(`<form class="modal md" id="docEditForm" novalidate><div class="modal-head"><div style="width:33px;height:33px;border-radius:9px;display:grid;place-items:center;background:var(--lime);color:var(--ink)">${ico('file')}</div><div class="mh-main"><div class="mh-eyebrow">Documento</div><h2>Editar ficha</h2><p>${esc(doc.nombre)} · ${bytesFmt(doc.tamano)}</p></div><button type="button" class="icon-btn" data-close aria-label="Cerrar">${ico('x')}</button></div><div class="modal-body"><div class="form-grid">${doc.proveedorId || doc.repuestoId ? `<div class="field"><label>${doc.repuestoId ? 'Recambio' : 'Proveedor'}</label><input class="input" readonly value="${esc(docOwnerLabel(doc))}"></div>` : `<div class="field"><label>Máquina</label><select class="select" name="maquinaId"><option value="">Selecciona una máquina</option>${machineOptions}</select></div>`}<div class="field"><label>Categoría</label><select class="select" name="categoria">${DOC_CATS.map((c) => `<option ${c === doc.categoria ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div><div class="field span-2"><label>Notas</label><textarea class="textarea" name="notas" rows="2">${esc(doc.notas)}</textarea></div></div><div class="sig-notice">${ico('folder')} ${doc.ruta ? 'Ruta en el PC: <code>' + esc(doc.ruta) + '</code>' : 'Archivo guardado solo en este navegador.'}</div></div><div class="modal-foot"><button type="button" class="btn btn-danger" data-del-doc="${doc.id}" style="margin-right:auto">${ico('trash')}Eliminar</button><button type="button" class="btn btn-ghost" data-close>Cancelar</button><button type="submit" class="btn btn-lime">${ico('check')}Guardar ficha</button></div></form>`);
-  $('#docEditForm').onsubmit = (e) => {
-    e.preventDefault(); const f = new FormData(e.target);
-    if (!doc.proveedorId && !doc.repuestoId) doc.maquinaId = String(f.get('maquinaId') || doc.maquinaId);
-    doc.categoria = String(f.get('categoria') || doc.categoria);
-    doc.notas = String(f.get('notas') || '').trim();
-    commit(); closeModal(); toast('Documento actualizado', doc.nombre, 'ok');
+  const graph = ctDB().graphs.find(g => g.docId === id); if (graph) { ctGraphMeta(graph.id); return; }
+  const doc = (state.documents || []).find(d => d.id === id); if (!doc) return;
+  const locked = docLinksLocked(doc);
+  openModal(`<form class="modal md" id="docEditForm" novalidate><div class="modal-head"><div style="width:33px;height:33px;border-radius:9px;display:grid;place-items:center;background:var(--lime);color:var(--ink)">${ico('file')}</div><div class="mh-main"><div class="mh-eyebrow">Documento · ficha y vínculos</div><h2>Editar ficha</h2><p>${esc(doc.nombre)} · ${bytesFmt(doc.tamano)}</p></div><button type="button" class="icon-btn" data-close aria-label="Cerrar">${ico('x')}</button></div><div class="modal-body"><div class="form-grid">${locked ? `<div class="field span-2"><label>Asociaciones conservadas</label><p>${esc(docOwnerLabel(doc))}</p><span class="hint">Este archivo está vinculado a un parte o registro de control. Sus asociaciones se conservan para proteger el histórico.</span></div>` : `<div class="field span-2"><label>Máquinas, proveedores y recambios vinculados</label>${docLinkPickerHTML(doc)}<span class="hint">Quitar una marca solo elimina ese vínculo. Sin ninguna marca quedará en Documentos varios. El archivo no se mueve ni se duplica.</span></div>`}<div class="field"><label>Categoría</label><select class="select" name="categoria">${DOC_CATS.map(c => `<option ${c === doc.categoria ? 'selected' : ''}>${esc(c)}</option>`).join('')}</select></div><div class="field span-2"><label>Notas</label><textarea class="textarea" name="notas" rows="2">${esc(doc.notas)}</textarea></div></div><div class="sig-notice">${ico('folder')} ${doc.ruta ? 'Ruta conservada en el PC: <code>' + esc(doc.ruta) + '</code>' : 'Archivo guardado solo en este navegador.'}</div><div class="form-error" id="docEditErr"><span></span></div></div><div class="modal-foot"><button type="button" class="btn btn-danger" data-del-doc="${esc(doc.id)}" style="margin-right:auto">${ico('trash')}Eliminar documento</button><button type="button" class="btn btn-ghost" data-close>Cancelar</button><button type="submit" class="btn btn-lime">${ico('check')}Guardar ficha</button></div></form>`);
+  const form = $('#docEditForm');
+  if (!locked) bindDocLinkPicker(form);
+  form.onsubmit = e => {
+    e.preventDefault();
+    const current = state.documents.find(d => d.id === id);
+    if (!current) { const error = $('#docEditErr'); error.querySelector('span').textContent = 'El documento ya no está disponible.'; error.classList.add('show'); return; }
+    const f = new FormData(form);
+    if (!locked && !docLinksLocked(current)) Object.assign(current,docLinkPickerRead(form));
+    current.categoria = String(f.get('categoria') || current.categoria);
+    current.notas = String(f.get('notas') || '').trim();
+    // Keep id, filename, file bytes and original path unchanged.
+    commit(); closeModal(); toast('Documento actualizado', `${current.nombre} · ${docLinkCount(current)} vínculo(s). El archivo conserva su ubicación.`, 'ok');
   };
 }
 async function deleteDoc(id) { if (ctDB().graphs.some((g) => g.docId === id)) { toast('Imagen vinculada a una gráfica de temperaturas','No se elimina desde Documentación. Puedes archivar su ficha en Cámaras y neveras; se conserva el original.','info'); return; } if (waDB().records.some((r) => r.attachmentId === id)) { toast('Evidencia vinculada a un registro de agua', 'No se elimina desde Documentación para conservar la trazabilidad. Conserva el archivo junto a tus copias.', 'info'); return; }
   const doc = (state.documents || []).find((d) => d.id === id); if (!doc) return;
-  confirmBox('Eliminar documento', `Se eliminará <strong>${esc(doc.nombre)}</strong> del índice y de este navegador.${doc.ruta ? ' El archivo de la carpeta del PC no se borra automáticamente; elimínalo desde el Explorador si lo deseas.' : ''}`, async () => {
+  confirmBox('Eliminar documento', `Se eliminará <strong>${esc(doc.nombre)}</strong> del índice y de este navegador.${docLinkCount(doc) > 1 ? ' Es un documento compartido: desaparecerá de TODAS sus fichas. Para quitar solo un vínculo, usa Editar ficha.' : ''}${doc.ruta ? ' El archivo de la carpeta del PC no se borra automáticamente; elimínalo desde el Explorador si lo deseas.' : ''}`, async () => {
     try { await idbDel(doc.id); } catch (e) {}
     const cached = docURLCache.get(doc.id); if (cached) { URL.revokeObjectURL(cached); docURLCache.delete(doc.id); }
     state.documents = state.documents.filter((d) => d.id !== id); commit();
@@ -8201,7 +8317,7 @@ function printDocsIndex() {
   const list = docsFiltered();
   const area = document.getElementById('printArea');
   const rows = list.length ? list.map((d) => `<tr><td>${esc(d.nombre)}</td><td>${esc(docOwnerLabel(d))}</td><td>${esc(d.categoria)}</td><td class="num">${bytesFmt(d.tamano)}</td><td>${fmtD(d.fecha.slice(0, 10))}</td><td>${esc(d.ruta || 'Navegador')}</td></tr>`).join('') : '<tr><td colspan="6">Sin documentos.</td></tr>';
-  area.innerHTML = `<div class="p-head"><div><div class="p-brand">GEMAO<span>.</span></div><div style="font-size:8.5pt;color:#666;margin-top:1mm">Gestión de Mantenimiento por Ordenador<br>${esc(plant())} · ${esc(opName())}</div></div><div class="p-meta"><div class="p-code">Índice documental</div><div>${fmtD(today(), true)}</div></div></div><h1>Documentación por máquina, proveedor o recambio</h1><div class="p-k">Carpeta conectada</div><div style="font-size:10pt;margin-bottom:5mm">${folderHandle ? esc(folderHandle.name) + '/GEMAO_documentos/' : 'No conectada'}</div><table><thead><tr><th>Documento</th><th>Máquina / proveedor / recambio</th><th>Categoría</th><th style="text-align:right">Tamaño</th><th>Fecha</th><th>Ruta</th></tr></thead><tbody>${rows}</tbody></table><div class="p-foot"><span>GEMAO · ${list.length} documento(s) · Los archivos se almacenan en el equipo</span><span>${esc(plant())}</span></div>`;
+  area.innerHTML = `<div class="p-head"><div><div class="p-brand">GEMAO<span>.</span></div><div style="font-size:8.5pt;color:#666;margin-top:1mm">Gestión de Mantenimiento por Ordenador<br>${esc(plant())} · ${esc(opName())}</div></div><div class="p-meta"><div class="p-code">Índice documental</div><div>${fmtD(today(), true)}</div></div></div><h1>Índice de documentación</h1><div class="p-k">Carpeta conectada</div><div style="font-size:10pt;margin-bottom:5mm">${folderHandle ? esc(folderHandle.name) + '/GEMAO_documentos/' : 'No conectada'}</div><table><thead><tr><th>Documento</th><th>Grupo / ficha asociada</th><th>Categoría</th><th style="text-align:right">Tamaño</th><th>Fecha</th><th>Ruta</th></tr></thead><tbody>${rows}</tbody></table><div class="p-foot"><span>GEMAO · ${list.length} documento(s) · Los archivos se almacenan en el equipo</span><span>${esc(plant())}</span></div>`;
   window.print();
 }
 
@@ -8583,7 +8699,7 @@ function wipeAll() { confirmBox('Vaciar la base de datos', 'Se eliminarán perfi
 
 /* ---------- acciones ---------- */
 function editStock(id, delta) { const s = getSpare(id); if (!s) return; const before = s.stock; s.stock = Math.max(0, s.stock + Number(delta)); if (s.stock !== before) logMovement(id, s.stock - before, delta > 0 ? 'Entrada' : 'Salida', s.stock, '', 'Ajuste rápido'); persist(); renderAll(); }
-function deleteMachine(id) { const m = getMachine(id); if (!m) return; if (pmDB().plans.some(p=>p.targetKey==='machine:'+id)) { toast('Máquina con planes periódicos','Conserva su ficha para los planes y su histórico. Puedes pausar la planificación o corregir el equipo en un plan sin registros.','info'); return; } if (ctDB().equipment.some((e) => e.maquinaId === id) || [...ctDB().readings,...ctDB().graphs].some((r) => r.unit?.machine?.id === id || r.unit?.maquinaId === id)) { toast('Máquina vinculada al control de frío','Conserva la ficha de esta máquina: hay equipos o histórico de temperaturas / gráficas asociados.','info'); return; } const used = state.parts.filter((p) => p.maquinaId === id); if (used.length) { toast('No se puede eliminar', `Tiene ${used.length} partes asociados. Elimínalos primero.`, 'error'); return; } confirmBox('Eliminar máquina', `¿Eliminar <strong>${esc(m.nombre)}</strong> del parque?`, () => { state.machines = state.machines.filter((x) => x.id !== id); commit(); toast('Máquina eliminada', m.nombre, 'ok'); }); }
+function deleteMachine(id) { const m = getMachine(id); if (!m) return; if (countDocsBy('maquinaId').has(id)) { toast('Máquina con documentos', 'Quita o reasigna sus vínculos documentales antes de eliminar la ficha.', 'info'); return; } if (pmDB().plans.some(p=>p.targetKey==='machine:'+id)) { toast('Máquina con planes periódicos','Conserva su ficha para los planes y su histórico. Puedes pausar la planificación o corregir el equipo en un plan sin registros.','info'); return; } if (ctDB().equipment.some((e) => e.maquinaId === id) || [...ctDB().readings,...ctDB().graphs].some((r) => r.unit?.machine?.id === id || r.unit?.maquinaId === id)) { toast('Máquina vinculada al control de frío','Conserva la ficha de esta máquina: hay equipos o histórico de temperaturas / gráficas asociados.','info'); return; } const used = state.parts.filter((p) => p.maquinaId === id); if (used.length) { toast('No se puede eliminar', `Tiene ${used.length} partes asociados. Elimínalos primero.`, 'error'); return; } confirmBox('Eliminar máquina', `¿Eliminar <strong>${esc(m.nombre)}</strong> del parque?`, () => { if (countDocsBy('maquinaId').has(id)) { toast('Máquina con documentos','La ficha se ha vinculado a documentación y no se elimina.','info'); return; } state.machines = state.machines.filter((x) => x.id !== id); commit(); toast('Máquina eliminada', m.nombre, 'ok'); }); }
 function deletePart(id) { const p = state.parts.find((x) => x.id === id); if (!p) return; if(pmDB().records.some(r=>r.partId===id)){toast('Parte vinculado a mantenimiento programado','Se conserva como referencia del histórico, incluso si el registro está anulado.','info');return;} confirmBox('Eliminar parte', `¿Eliminar <strong>${esc(p.codigo)}</strong>? La firma y el consumo de repuestos se devolverán al stock.`, () => { p.repuestos.forEach((r) => { const s = getSpare(r.id); if (s) { s.stock += r.cantidad; logMovement(s.id, r.cantidad, 'Devolución', s.stock, p.id, 'Parte eliminado'); } }); state.parts = state.parts.filter((x) => x.id !== id); if (ui.selected === id) { ui.selected = null; closeDrawer(); } commit(); toast('Parte eliminado', p.codigo, 'ok'); }); }
 function deleteSpare(id) { const s = getSpare(id); if (!s) return; if (countDocsBy('repuestoId').has(id)) { toast('Recambio con documentos', 'No se elimina una ficha con documentos vinculados.', 'info'); return; } const purchases=puSpareRefs(id);if(purchases.length){toast('Recambio utilizado en compras',s.codigo+' figura en '+purchases.length+' entrada(s) registrada(s). No se puede eliminar mientras existan recepciones vigentes.','info');return;} confirmBox('Eliminar repuesto', `¿Quitar <strong>${esc(s.nombre)}</strong> del inventario? El historial de movimientos se conserva.`, () => { if (countDocsBy('repuestoId').has(id)) { toast('Recambio con documentos', 'No se elimina una ficha con documentos vinculados.', 'info'); return; } if(puSpareRefs(id).length){toast('Recambio utilizado en compras','El artículo se ha vinculado a una recepción mientras estaba abierta la confirmación. No se elimina.','info');return;} const current=getSpare(id);if(!current)return;logMovement(id, -current.stock, 'Baja', 0, '', 'Repuesto eliminado'); state.spares = state.spares.filter((x) => x.id !== id); commit(); toast('Repuesto eliminado', s.nombre, 'ok'); }); }
 function dupPart(id) { const p = state.parts.find((x) => x.id === id); if (!p) return; const copy = { ...p, id: uid('part'), codigo: nextPart(), fecha: today(), estado: 'Pendiente', firma: '', firmante: '', firmadoEn: '', repuestos: [], horometro: '', actualizado: now() }; state.parts.unshift(copy); commit(); closeDrawer(); toast('Parte duplicado', copy.codigo, 'ok'); openDrawer(copy.id); }
@@ -10018,7 +10134,7 @@ function renderSuppliersView(){
  const badge=document.getElementById('navSuppliersCount');if(badge)badge.textContent=state.suppliers.length;
  const root=document.getElementById('view-suppliers');if(!root||ui.view!=='suppliers')return;
  const refs=new Map();for(const r of state.spares)if(r.proveedorId)refs.set(r.proveedorId,(refs.get(r.proveedorId)||0)+1);
- const docCounts=new Map();for(const d of state.documents||[])if(d.proveedorId)docCounts.set(d.proveedorId,(docCounts.get(d.proveedorId)||0)+1);
+ const docCounts=countDocsBy('proveedorId');
  const total=state.suppliers.length,linked=state.suppliers.filter(s=>refs.has(s.id)).length,rows=spvFiltered(),shown=rows.slice(0,spvLimit);
  const input=root.querySelector('#spvSearch');if(input.value!==spvQuery)input.value=spvQuery;
  root.querySelector('#spvStats').innerHTML=[['briefcase',total,'Proveedores'],['box',linked,'Con repuestos vinculados'],['folder',total-linked,'Sin repuestos vinculados']].map(([i,v,label])=>`<div class="mini-stat"><span class="ms-icon">${ico(i)}</span><div><div class="ms-val">${v}</div><div class="ms-label">${label}</div></div></div>`).join('');
@@ -10291,7 +10407,7 @@ const HELP_SECTIONS = [
         <tr><td>[PROVEEDORES]</td><td>id | nombre | contacto | telefono | email | plazoDias | condiciones | notas</td></tr>
         <tr><td>[MAQUINAS]</td><td>id | codigo | nombre | tipo | marca | modelo | serie | ubicacion | estado | criticidad | horometro | horometroRevision | intervaloHoras | intervaloDias | proximaRevision | notas</td></tr>
         <tr><td>[REPUESTOS]</td><td>id | codigo | nombre | proveedorId | stock | minimo | ubicacion | maquinaId | precio | notas | refExterna | maquinaIds</td></tr>
-        <tr><td>[DOCUMENTOS]</td><td>id | maquinaId | parteId | nombre | tipo | categoria | tamano | fecha | ruta | notas | proveedorId | repuestoId</td></tr>
+        <tr><td>[DOCUMENTOS]</td><td>id | maquinaId | parteId | nombre | tipo | categoria | tamano | fecha | ruta | notas | proveedorId | repuestoId | maquinaIds | proveedorIds | repuestoIds</td></tr>
         <tr><td>[MOVIMIENTOS]</td><td>id | fecha | spareId | tipo | cantidad | stock | parteId | operario | nota</td></tr>
         <tr><td>[PARTES]</td><td>id | codigo | fecha | maquinaId | tipo | estado | prioridad | horas | coste | moCoste | materialesCoste | horometro | repuestos | checklist | descripcion | materiales | observaciones | firma | firmante | firmadoEn | firmaResp | firmanteResp | firmadoRespEn | actualizado</td></tr>
       </tbody></table>
@@ -10693,6 +10809,7 @@ document.addEventListener('change', (ev) => {
   if (t.id === 'sortSelect') { ui.sort = t.value; renderParts(); }
   if (t.id === 'invSupplierFilter') { ui.invSupplier = t.value; renderInventory(); }
   if (t.id === 'invMachineFilter') { ui.invMachine = t.value; renderInventory(); }
+  if (t.id === 'docScopeFilter') { setDocFilter(t.value === 'general' ? 'general' : t.value === 'shared' ? 'shared' : t.value === 'linked' ? 'linked' : 'all', '', false); renderDocs(); }
   if (t.id === 'docMachineFilter') { setDocFilter('machine', t.value, false); renderDocs(); }
   if (t.id === 'docSupplierFilter') { setDocFilter('supplier', t.value, false); renderDocs(); }
   if (t.id === 'docSpareFilter') { setDocFilter('spare', t.value, false); renderDocs(); }
@@ -11056,5 +11173,5 @@ document.addEventListener('DOMContentLoaded', init);
 if (document.readyState !== 'loading') init();
 setTimeout(init, 0); setTimeout(init, 350); window.addEventListener('load', init);
 </script>
-</body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a622ebe09ca5f134',t:'MTc5NTk2OTAzNA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a622ebe09ca5f134',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
 </html>
