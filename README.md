@@ -25,11 +25,11 @@
 
 ```text
 GEMAO_un_archivo_local/
-├── index.html               ← EL PROGRAMA COMPLETO (1.458.461 B). Es lo único que debes copiar.
-├── sw.js                    Opcional: caché offline/PWA si lo sirves por HTTP/HTTPS
-│                            (caché gemao-local-singlefile-1.11.4-es)
-├── LEEME_EDICION_LOCAL.txt  Guía práctica en texto plano
-└── README.md                Este documento
+├── index.html                 ← EL PROGRAMA COMPLETO (1.458.461 B). Es lo único que debes copiar.
+├── sw.js                      Opcional: caché offline/PWA si lo sirves por HTTP/HTTPS
+│                              (caché gemao-local-singlefile-1.11.4-es)
+├── leeme_sincronizacion.html  Guía práctica en html
+└── README.md                  Este documento
 ```
 
 Dentro de `index.html` van integrados:
