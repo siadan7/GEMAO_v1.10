@@ -1,0 +1,173 @@
+GEMAO7 v1.11 · EDICIÓN 100 % LOCAL EN UN SOLO ARCHIVO
+=====================================================
+
+QUÉ ES ESTA EDICIÓN
+-------------------
+Todo el programa (HTML + CSS + motor JavaScript + generador de códigos QR)
+está dentro de UN ÚNICO archivo:  index.html  (~1,4 MB).
+
+- Sin Dropbox ni ninguna nube integrada: GEMAO no sincroniza nada por sí mismo.
+- Sin CDNs ni librerías externas: funciona sin internet desde el primer arranque.
+- Interfaz únicamente en español: se han eliminado catalán, inglés, el diccionario
+  de traducciones y los selectores de idioma para reducir peso.
+  (El asistente de Importar tabla CSV/Excel sigue admitiendo archivos de origen con
+  cabeceras o fechas en español, catalán o inglés por compatibilidad de datos.)
+- Puedes abrirlo con doble clic (file://) en Chrome o Edge, o publicarlo en una
+  carpeta compartida / servidor local / HTTPS. Si se sirve por HTTP/HTTPS junto
+  a sw.js, también se puede instalar como aplicación (PWA) y abrir sin conexión.
+
+Contenido de la carpeta:
+  index.html               El programa completo (es lo único que necesitas copiar).
+  sw.js                    Opcional: caché offline e instalación PWA si usas HTTP/HTTPS.
+  LEEME_EDICION_LOCAL.txt  Guía rápida en texto plano.
+  README.md                Documentación completa en formato Markdown.
+
+
+1. PRIMER ARRANQUE CON TUS DATOS ACTUALES
+-----------------------------------------
+Los datos NO viajan dentro de index.html: cada navegador/dispositivo guarda su
+propia copia local. Para empezar con tu base actual:
+
+  1) Abre index.html.
+  2) Entra en «Base de datos TXT» (menú lateral).
+  3) En PC con Chrome/Edge: pulsa «Vincular TXT del PC» y elige tu archivo
+     GEMAO_mantenimiento.txt. Revisa el resumen y confirma «Reemplazar todo»
+     (o «Combinar» si quieres conservar lo que ya hubiera en ese navegador).
+     En móvil (o cualquier navegador): pulsa «Restaurar o combinar copia»
+     y elige tu GEMAO_mantenimiento.txt (o la copia completa .zip si también
+     quieres traer todos los manuales, fotos y gráficas adjuntas).
+
+
+2. BOTONES DEL TXT: TODO CENTRALIZADO EN «BASE DE DATOS TXT»
+------------------------------------------------------------
+Se han eliminado los botones sueltos de cargar/guardar/exportar TXT repartidos
+por otros menús y también la copia del TXT al portapapeles.
+En Partes de trabajo, las exportaciones parciales se llaman claramente
+«CSV (Excel)» e «Importar tabla» (no sustituyen a la copia completa TXT/.zip).
+
+En «Base de datos TXT» tienes solo estas acciones, cada una con su propósito:
+
+  A) Vincular TXT del PC  (Chrome / Edge en ordenador)
+     - Escritura automática: cada cambio se guarda en el navegador Y se escribe
+       directamente en ese archivo .txt de tu disco.
+     - Si ese archivo está dentro de tu carpeta de OneDrive o Google Drive para
+       PC, la subida/bajada a la nube la hace OneDrive o Google Drive, no GEMAO.
+     - Mientras está vinculado, la acción principal es «Guardar en el TXT».
+       «Desvincular TXT del PC» corta el vínculo sin borrar el archivo del disco.
+
+  B) Guardar copia TXT en…  (PC con Chrome / Edge)
+     - Guarda una copia puntual en la carpeta que elijas (disco, USB, OneDrive,
+       Google Drive…) con nombre GEMAO_mantenimiento_AAAA-MM-DD.txt.
+     - No cambia tu TXT vinculado.
+
+  C) Compartir / Guardar en…  (Android y navegadores con menú de compartir)
+     - Abre la hoja nativa del móvil para elegir Drive, OneDrive, Archivos,
+       correo, Bluetooth, etc.
+     - En Android un navegador no puede sobrescribir silenciosamente un TXT
+       anterior: por eso se usa Compartir / Guardar en… además de Descargar.
+
+  D) Descargar copia TXT  (todos los navegadores)
+     - Descarga GEMAO_mantenimiento_AAAA-MM-DD.txt en la carpeta Descargas.
+     - Si el navegador del móvil no admite compartir archivos, este botón queda
+       como acción principal.
+
+  E) Copia portátil con adjuntos (.zip)  ·  SIN LÍMITE DE 80 MB
+     - Incluye GEMAO_mantenimiento.txt + TODOS los adjuntos accesibles (manuales,
+       planos, fotos, PDFs y gráficas de cámaras de frío), en un .zip estándar
+       que Windows o Android pueden abrir sin GEMAO, verificado con CRC32 y SHA-256.
+     - Sin Base64: en PC (Chrome/Edge) se escribe directamente en disco por
+       streaming, sin cargar el .zip entero en memoria.
+     - En móvil o navegador sin acceso directo a disco: si supera ~350 MB se
+       prepara en varias partes .zip. Cada parte tiene su botón «Descargar parte N»
+       y, al generarse, «Compartir parte N en Drive / OneDrive…». Pulsa en orden
+       (1, 2, 3…) para no agotar la memoria del móvil.
+
+  F) Restaurar o combinar copia
+     - Admite TXT completo, copia .zip (si tiene varias partes, selecciona TODAS
+       las partes juntas en el mismo diálogo de archivos) o .json antiguo.
+     - Primero muestra una revisión; no modifica nada hasta que confirmas.
+     - En .zip verifica integridad en un área temporal (staging): si falta una
+       parte o un solo byte está dañado, aborta sin tocar tus datos actuales.
+       Si todo es válido, aplica el cambio de forma atómica y desvincula el TXT
+       y la carpeta del PC hasta que los vuelvas a autorizar.
+     - Si tenías una carpeta documental del PC autorizada, antes de aplicar
+       guarda tu TXT anterior en GEMAO_documentos/Backup/Antes_restaurar_*.txt.
+       También tienes «Descargar TXT actual» en esa pantalla por precaución.
+
+Nota sobre el TXT: el TXT guarda todos los datos, firmas vectoriales y el ÍNDICE
+de documentos, pero NO los archivos adjuntos binarios. Para trasladar también
+manuales, fotos y gráficas a otro equipo, usa la copia portátil .zip.
+
+
+3. TRABAJAR EN PC Y MÓVIL CON DRIVE / ONEDRIVE (SIN SINCRONIZACIÓN DE GEMAO)
+----------------------------------------------------------------------------
+Opción recomendada cuando el PC es el equipo principal:
+  1) En el PC, coloca GEMAO_mantenimiento.txt dentro de tu carpeta local de
+     OneDrive o Google Drive y vincúlalo en GEMAO («Vincular TXT del PC»).
+     OneDrive/Drive se encarga de subirlo; GEMAO solo escribe en el disco.
+  2) Para trabajar en el móvil: desde la app de Drive/OneDrive descarga una copia
+     del TXT (y la primera vez, o cuando haya adjuntos nuevos, la copia .zip).
+     En GEMAO del móvil: Base de datos TXT → «Restaurar o combinar copia».
+  3) Al terminar en el móvil: Base de datos TXT → «Compartir / Guardar en…» →
+     Drive o OneDrive (o «Copia portátil con adjuntos» si añadiste fotos/PDFs).
+  4) De vuelta en el PC, si editaste en el móvil, sustituye el TXT del PC por el
+     que trajiste del móvil antes de seguir editando (o usa «Restaurar o combinar
+     copia» en el PC con ese archivo).
+
+IMPORTANTE:
+  - Trabaja en UN dispositivo cada vez. Como GEMAO no sincroniza por sí mismo,
+    si editas a la vez en PC y móvil tendrás dos versiones distintas.
+  - No borres los datos de navegación del navegador sin tener antes una copia
+    TXT o .zip fuera del navegador: borrar los datos del sitio borra también los
+    adjuntos guardados localmente en IndexedDB.
+  - Si cambias de navegador, de ruta o de dirección web (por ejemplo de file://
+    a http://), el navegador lo considera un almacenamiento independiente y se
+    verá vacío hasta que restaures tu TXT/.zip allí.
+
+
+4. MANTENIMIENTO PROGRAMADO: FIN DE SEMANA → LUNES
+--------------------------------------------------
+Las ocurrencias de mantenimiento programado cuya fecha prevista caiga en sábado
+o domingo se trasladan automáticamente al LUNES siguiente (en agenda, calendario
+y avisos). Los festivos no se ajustan automáticamente.
+
+
+5. CÓDIGOS QR DE MÁQUINAS 100 % OFFLINE
+---------------------------------------
+El generador QR va integrado en index.html (QR Code Generator de Kazuhiko Arase,
+licencia MIT incluida en el código). Ya no descarga nada de internet: genera e
+imprime etiquetas QR sin conexión, tanto en PC como en móvil y con file://.
+Para abrir el QR desde otro dispositivo físico, configura en Perfil el «Enlace
+base para los QR» apuntando a la dirección donde esté publicado index.html.
+
+
+6. COMPATIBILIDAD Y PRUEBAS REALIZADAS
+--------------------------------------
+- Motor basado en GEMAO v1.11.3 (mismo formato de TXT y de .zip verificado).
+- No vuelvas a guardar el mismo TXT con versiones antiguas de GEMAO que no
+  conozcan las secciones de agua, compras, empresas o mantenimiento programado:
+  podrían descartar esas secciones.
+- Verificado con suite E2E automatizada (Chromium escritorio + emulación Pixel 7):
+  · 0 peticiones a internet externas y 0 errores JavaScript en toda la sesión.
+  · TXT real de 1,2 MB (164 máquinas, 220 partes, 199 documentos) importado,
+    vinculado y reescrito automáticamente en disco simulado.
+  · Copia .zip de 89 MB (>80 MB) escrita por streaming en 31 llamadas write()
+    y validada con Python zipfile.testzip() y todos los SHA-256 del manifiesto.
+  · Android: compartir TXT y compartir cada parte .zip con gesto de usuario activo;
+    fallback de descarga cuando no existe Web Share.
+  · Parte .zip ausente y byte corrupto: aborto seguro sin tocar datos ni IDB;
+    restauración multiparte atómica y compatibilidad con ZIP DEFLATE + ZIP64.
+  · Apertura directa file:// sin red y recarga HTTP offline mediante Service Worker.
+  · QR offline decodificado con OpenCV (incluidos caracteres UTF-8 con tildes/ñ).
+  · Traslado de sábado/domingo al lunes siguiente comprobado.
+
+NOVEDAD: MANTENIMIENTOS HOY
+Desde Calendario o Mantenimiento programado, abre Mantenimientos Hoy para
+preparar una hoja compacta e imprimirla o guardarla como PDF. Desde cada
+actuación abre su parte, revisa el trabajo y el consumo real, marca Finalizado
+y guarda. Para completar la fecha prevista, revisa y guarda también la
+realización del plan. Consulta el README para los pasos y precauciones.
+
+Antes de sustituir el archivo, guarda una copia ZIP y TXT con los adjuntos.
+Cambiar de ubicación, dirección o navegador puede cambiar el almacenamiento
+local disponible: comprueba que la copia se puede recuperar.

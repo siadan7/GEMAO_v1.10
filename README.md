@@ -1,8 +1,20 @@
 # GEMAO · Edición local de un solo archivo (sin nube)
 
-**Todo el programa cabe en un único `index.html` (1,39 MiB / 1.458.461 bytes)** que puedes abrir con doble clic en el PC o copiar al móvil. **Sin Dropbox, sin cuentas, sin CDNs y sin conexión a internet.**
+**Todo el programa cabe en un único `index.html`** que puedes abrir con doble clic en el PC o copiar al móvil. **Sin Dropbox, sin cuentas, sin CDNs y sin conexión a internet.**
 
 > **Nota sobre la versión:** esta edición sustituye al antiguo archivo único **v1.10**, manteniendo la comodidad de «un solo HTML», pero incorpora el **motor v1.11.3** (traslado de fin de semana al lunes, copias `.zip` por streaming **sin límite de 80 MB**, restauración atómica verificada y QR offline) y deja la interfaz **únicamente en español** para reducir peso.
+
+---
+
+## Mantenimientos Hoy: hoja compacta y cierre guiado
+
+1. En **Calendario**, abre el día deseado y pulsa **Mantenimientos Hoy**. También puedes abrirlo desde **Mantenimiento programado**.
+2. Filtra por fecha, periodicidad, máquina o responsable. En **Trabajar y cerrar partes**, abre la actuación: el parte recoge la máquina, el trabajo previsto y el responsable del plan.
+3. Revisa fecha, trabajo y consumo real. Si utilizas **Usar cantidades previstas como consumo real**, comprueba los valores y confirma expresamente el consumo: no se convierten unidades automáticamente y se avisa si no coinciden o falta stock.
+4. Marca **Finalizado**, confirma el trabajo y guarda. Después revisa y guarda la pantalla de realización: solo entonces se completa esa ocurrencia y se calcula la siguiente. Guardar un parte pendiente o cancelar la realización no completa el plan.
+5. Abre **Vista previa A4** y pulsa **Imprimir / PDF**; el navegador permite guardar como PDF. Puedes imprimir solo pendientes, incluir notas o descargar una hoja HTML autónoma. La cantidad de páginas depende del contenido y de los filtros.
+
+**Antes de sustituir una versión instalada**, guarda una copia portátil ZIP y una copia TXT de tus datos. En la edición local, conserva también tus adjuntos: cambiar de navegador, ubicación o dirección puede dar acceso a un almacenamiento local diferente. Comprueba la copia antes de actualizar.
 
 ---
 
@@ -25,11 +37,11 @@
 
 ```text
 GEMAO_un_archivo_local/
-├── index.html                 ← EL PROGRAMA COMPLETO (1.458.461 B). Es lo único que debes copiar.
-├── sw.js                      Opcional: caché offline/PWA si lo sirves por HTTP/HTTPS
-│                              (caché gemao-local-singlefile-1.11.4-es)
-├── leeme_sincronizacion.html  Guía práctica en html
-└── README.md                  Este documento
+├── index.html               ← EL PROGRAMA COMPLETO. Es lo único que debes copiar.
+├── sw.js                    Opcional: caché offline/PWA si lo sirves por HTTP/HTTPS
+│                            (caché gemao-local-singlefile-1.11.5-hoy)
+├── LEEME_EDICION_LOCAL.txt  Guía práctica en texto plano
+└── README.md                Este documento
 ```
 
 Dentro de `index.html` van integrados:

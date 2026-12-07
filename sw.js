@@ -2,7 +2,7 @@
    Caché del programa (red primero, respaldo offline).
    Solo cachea index.html: CSS, JS (incluido el generador QR) e iconos van dentro del propio HTML.
    No guarda en caché datos del usuario: viven en localStorage/IndexedDB y en las copias del usuario. */
-const CACHE = 'gemao-local-singlefile-1.11.4-es';
+const CACHE = 'gemao-local-singlefile-1.11.5-hoy';
 const CORE = ['./index.html'];
 
 self.addEventListener('install', (event) => {
